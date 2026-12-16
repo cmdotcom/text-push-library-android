@@ -36,7 +36,7 @@ internal object NetworkHelper {
         Thread {
             val url = URL(endpoint)
 
-            Log.d(CMPush.TAG, "Starting network request ($method).. \n$endpoint \n$body")
+            Log.d(CMPush.TAG, "Starting network request ($method).. \n$endpoint")
 
             val urlConnection = url.openConnection() as HttpURLConnection
 

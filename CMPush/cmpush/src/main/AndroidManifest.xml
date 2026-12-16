@@ -13,7 +13,7 @@
         <activity
             android:name=".receiver.NotificationInteractionReceiver"
             android:excludeFromRecents="true"
-            android:exported="true"
+            android:exported="false"
             android:noHistory="true"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 

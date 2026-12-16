@@ -10,6 +10,21 @@ The CM platform will look up the corresponding push token for the telephone numb
 
 # RELEASE NOTES
 
+## 2.1.2
+
+**Security**
+- `NotificationInteractionReceiver` is no longer exported (`android:exported="false"`). Previously any app on the device (or `adb`) could trigger fake notification interactions, such as opening arbitrary URLs or reporting spoofed "message opened" statuses. The receiver is only started through `PendingIntent`s created by the SDK, so normal behaviour is unchanged.
+- The SDK no longer writes the raw request body to Logcat. The registration, MSISDN and OTP requests previously logged values such as the MSISDN and OTP code. Only the HTTP method and endpoint are logged now.
+
+---
+
+## 2.1.1
+
+**Fixed**
+- ProGuard/R8: added `-flattenpackagehierarchy 'com.cm.cmpush'` to reduce the risk of duplicate class files.
+
+---
+
 ## 2.1.0
 
 **Added**
@@ -115,7 +130,7 @@ Next, add the dependency to your app-level `build.gradle`.
 ```
 dependencies {
     // CMPush Library
-    implementation 'com.github.CMDotCom:text-push-library-android:2.0.0'
+    implementation 'com.github.CMDotCom:text-push-library-android:2.1.2'
 }
 ```
 
